@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets — Armand Legros, Designer UI/UX</title>
+  <meta name="description" content="18 projets de design UI/UX, identité visuelle et développement front-end par Armand Legros.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Page header ── */
+    .page-header {
+      padding: 5rem 1.5rem 3rem;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .page-header__title {
+      font-family: var(--f);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 600;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      background: linear-gradient(to right, var(--c-h1-a), var(--c-h1-b));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .page-header__sub {
+      font-family: var(--f);
+      font-size: clamp(1rem, 1.25vw, 1.25rem);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--c-body);
+      opacity: 0.75;
+      max-width: 520px;
+    }
+
+    /* ── Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.10s; }
+    .d2 { transition-delay: 0.20s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── Filter bar ── */
+    .proj-filters-bar {
+      position: sticky;
+      top: 76px;
+      z-index: 90;
+      padding: 0.875rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+
+    .pf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--c-white);
+      border: 1.5px solid var(--pf-color, var(--c-body));
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      font-family: var(--f);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--pf-color, var(--c-body));
+      cursor: pointer;
+      min-height: 44px;
+      transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .pf-btn:focus-visible {
+      outline: 2px solid var(--pf-color, var(--c-body));
+      outline-offset: 2px;
+    }
+
+    .pf-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--pf-color, var(--c-body));
+      color: var(--c-white);
+      font-size: 0.625rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pf-btn:hover:not(.active) {
+      background: rgba(0, 0, 0, 0.04);
+      transform: translateY(-1px);
+    }
+
+    .pf-btn.active {
+      background: var(--pf-color, var(--c-body));
+      color: var(--c-white);
+      transform: translateY(-1px);
+    }
+
+    .pf-btn.active .pf-count {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pf-btn { transition: none; }
+    }
+
+    /* ── Grid section ── */
+    .proj-section {
+      padding: 3rem 1.5rem 7rem;
+    }
+
+    .proj-grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    /* Override carousel-specific sizing */
+    .proj-grid .projet-card {
+      width: auto;
+      flex-shrink: 1;
+      scroll-snap-align: none;
+    }
+
+    .proj-grid .projet-card.hidden { display: none; }
+
+    /* Footer layout: logo left, CTA right */
+    .proj-grid .projet-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Small button */
+    .btn--sm {
+      padding: 0.625rem 1.25rem;
+      min-height: 40px;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Empty state */
+    .proj-empty {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 5rem 1.5rem;
+      font-family: var(--f);
+      font-size: 1rem;
+      color: var(--c-body);
+      opacity: 0.4;
+    }
+
+    .proj-empty.visible { display: block; }
+
+    /* ── Responsive ── */
+    @media (max-width: 479px) {
+      .page-header { padding: 4rem 1.5rem 2.5rem; }
+      .proj-filters-bar { top: 68px; padding: 0.75rem 1rem; }
+      .proj-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .proj-section { padding: 2rem 1rem 5rem; }
+    }
+
+    @media (min-width: 480px) and (max-width: 767px) {
+      .page-header { padding: 4.5rem 1.5rem 2.5rem; }
+      .proj-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .proj-grid { grid-template-columns: repeat(2, 1fr); }
+      .proj-filters-bar { top: 76px; }
+    }
+
+    @media (min-width: 1024px) {
+      .proj-section { padding: 3.5rem 2.5rem 8rem; }
+    }
+
+    @media (min-width: 1280px) {
+      .proj-grid { gap: 2.5rem; }
+    }
+
+    @media (min-width: 1920px) {
+      .proj-grid { gap: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR — identique à index.html, "Projets" actif
+  ══════════════════════════════════════════════════════ -->
+  <div class="navbar-wrapper">
+    <nav class="navbar" aria-label="Navigation principale">
+      <a href="index.html"         class="nav-item">Accueil</a>
+      <a href="projets.html"       class="nav-item nav-item--active" aria-current="page">Projets</a>
+      <a href="index.html#cv"      class="nav-item">CV</a>
+      <a href="index.html#contact" class="nav-item">Contact</a>
+    </nav>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       PAGE HEADER
+  ══════════════════════════════════════════════════════ -->
+  <header class="page-header">
+    <h1 class="page-header__title reveal">Mes projets</h1>
+    <p class="page-header__sub reveal d1">
+      18 projets. 3 univers.<br>1 obsession&nbsp;: que ça soit beau et que ça marche.
+    </p>
+  </header>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FILTRES
+  ══════════════════════════════════════════════════════ -->
+  <div class="proj-filters-bar" role="group" aria-label="Filtrer les projets par catégorie">
+    <button class="pf-btn active"
+            data-filter="all"
+            style="--pf-color: var(--c-body)"
+            aria-pressed="true">
+      Tous <span class="pf-count">18</span>
+    </button>
+    <button class="pf-btn"
+            data-filter="interface"
+            style="--pf-color: var(--c-h1-a)"
+            aria-pressed="false">
+      Design d'interface <span class="pf-count">11</span>
+    </button>
+    <button class="pf-btn"
+            data-filter="dev"
+            style="--pf-color: var(--c-h1-b)"
+            aria-pressed="false">
+      Dev &amp; code <span class="pf-count">03</span>
+    </button>
+    <button class="pf-btn"
+            data-filter="identite"
+            style="--pf-color: var(--c-cta-2)"
+            aria-pressed="false">
+      Identité visuelle <span class="pf-count">04</span>
+    </button>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       GRILLE DE PROJETS
+  ══════════════════════════════════════════════════════ -->
+  <section class="proj-section" aria-label="Liste des projets">
+    <div class="proj-grid" id="projGrid">
+
+      <!-- ── DESIGN D'INTERFACE ── -->
+
+      <article class="projet-card reveal" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Interface</span>
+          <span class="projet-tag">IA</span>
+        </div>
+        <h2 class="projet-card__title">Lexi Langue</h2>
+        <p class="projet-card__body">App d'apprentissage des langues avec IA. UX fluide pour une acquisition immersive.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="projet.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d1" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">UI Design</span>
+          <span class="projet-tag">E-commerce</span>
+        </div>
+        <h2 class="projet-card__title">Hector &amp; Vito</h2>
+        <p class="projet-card__body">Marque de cosmétiques masculins. UI digitale pour catalogue, fiches produit &amp; collection.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="hectoretvito.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d2" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">UX</span>
+          <span class="projet-tag">Web</span>
+        </div>
+        <h2 class="projet-card__title">Eva Air</h2>
+        <p class="projet-card__body">Refonte du site d'une compagnie aérienne taïwanaise. UX épurée pour l'expérience voyage.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="avion.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">UI Design</span>
+          <span class="projet-tag">E-commerce</span>
+        </div>
+        <h2 class="projet-card__title">Site Meubles</h2>
+        <p class="projet-card__body">E-commerce de mobilier haut de gamme. Navigation intuitive et visuels immersifs.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="meubles.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d1" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Web</span>
+          <span class="projet-tag">UX</span>
+        </div>
+        <h2 class="projet-card__title">Site Piscines</h2>
+        <p class="projet-card__body">Site vitrine pour pisciniste. Mise en valeur des réalisations et parcours client fluide.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="piscines.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d2" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">UI Design</span>
+          <span class="projet-tag">Web</span>
+        </div>
+        <h2 class="projet-card__title">Agence Immobilier</h2>
+        <p class="projet-card__body">Site d'agence immobilière. Recherche de biens optimisée et tunnel de contact simplifié.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="immobilier.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">UX</span>
+          <span class="projet-tag">Data</span>
+        </div>
+        <h2 class="projet-card__title">Num Ethics</h2>
+        <p class="projet-card__body">Application d'éco-numérique. Dashboard d'impact carbone et conseils personnalisés.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="numethics.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d1" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Mobile</span>
+          <span class="projet-tag">UI Design</span>
+        </div>
+        <h2 class="projet-card__title">Tadaglou</h2>
+        <p class="projet-card__body">Application mobile ludique. Interface colorée et animée pour un public jeune adulte.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="tadaglou.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d2" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">UI Design</span>
+          <span class="projet-tag">Web</span>
+        </div>
+        <h2 class="projet-card__title">Le Twist</h2>
+        <p class="projet-card__body">Site pour bar à cocktails. Ambiance nocturne, carte interactive et réservations.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="twist.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">E-commerce</span>
+          <span class="projet-tag">Mode</span>
+        </div>
+        <h2 class="projet-card__title">Peuty</h2>
+        <p class="projet-card__body">Site e-commerce mode. Univers élégant et conversion optimisée pour la boutique.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="peuty.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d1" data-type="interface">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">UX</span>
+          <span class="projet-tag">Refonte</span>
+        </div>
+        <h2 class="projet-card__title">Twitch Redesign</h2>
+        <p class="projet-card__body">Concept de refonte Twitch. Expérience streamers &amp; viewers revue de fond en comble.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="twitch.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <!-- ── DEV & CODE ── -->
+
+      <article class="projet-card reveal" data-type="dev">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Design System</span>
+          <span class="projet-tag">Front-end</span>
+        </div>
+        <h2 class="projet-card__title">Design System</h2>
+        <p class="projet-card__body">Bibliothèque de composants open-source. 80+ éléments, tokens &amp; documentation.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="projet.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d1" data-type="dev">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Shopify</span>
+          <span class="projet-tag">Headless</span>
+        </div>
+        <h2 class="projet-card__title">E-Commerce Headless</h2>
+        <p class="projet-card__body">Boutique Shopify headless. Performances maximales, expérience premium.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="projet.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d2" data-type="dev">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">WebGL</span>
+          <span class="projet-tag">3D</span>
+        </div>
+        <h2 class="projet-card__title">Portfolio WebGL</h2>
+        <p class="projet-card__body">Portfolio interactif avec animations WebGL 3D. 100/100 Lighthouse.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="projet.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <!-- ── IDENTITÉ VISUELLE ── -->
+
+      <article class="projet-card reveal" data-type="identite">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Branding</span>
+          <span class="projet-tag">Logo</span>
+        </div>
+        <h2 class="projet-card__title">Nozay Select Auto</h2>
+        <p class="projet-card__body">Identité visuelle complète pour un concessionnaire auto. Logo, charte, goodies.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="nozay.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d1" data-type="identite">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Branding</span>
+          <span class="projet-tag">Signalétique</span>
+        </div>
+        <h2 class="projet-card__title">Ouest Car</h2>
+        <p class="projet-card__body">Identité visuelle complète pour un garage automobile. Logo, charte &amp; signalétique.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="ouestcar.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal d2" data-type="identite">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Branding</span>
+          <span class="projet-tag">Packaging</span>
+        </div>
+        <h2 class="projet-card__title">Brain Panic</h2>
+        <p class="projet-card__body">Identité visuelle pour un jeu de société. Packaging, règles &amp; univers graphique nerveux.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="brainpanic.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <article class="projet-card reveal" data-type="identite">
+        <div class="projet-card__media" aria-hidden="true">
+          <div class="projet-card__screen projet-card__screen--back"></div>
+          <div class="projet-card__screen projet-card__screen--front"></div>
+        </div>
+        <div class="projet-card__tags">
+          <span class="projet-tag">Branding</span>
+          <span class="projet-tag">Print</span>
+        </div>
+        <h2 class="projet-card__title">Borderon &amp; Fils</h2>
+        <p class="projet-card__body">Identité visuelle &amp; campagne print pour une commune. Affichage, brochure &amp; charte.</p>
+        <footer class="projet-card__footer">
+          <div class="projet-card__logo" aria-label="Logo client"></div>
+          <a href="borderon.html" class="btn btn--primary btn--sm">Voir le projet</a>
+        </footer>
+      </article>
+
+      <p class="proj-empty" id="projEmpty">Aucun projet dans cette catégorie.</p>
+
+    </div>
+  </section>
+
+
+  <script>
+    /* SCROLL REVEAL */
+    const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!noMotion) {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }),
+        { threshold: 0.05 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+    }
+
+    /* FILTER */
+    const filterBtns = document.querySelectorAll('.pf-btn');
+    const cards      = document.querySelectorAll('.projet-card');
+    const empty      = document.getElementById('projEmpty');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+
+        filterBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const show = f === 'all' || card.dataset.type === f;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        empty.classList.toggle('visible', visible === 0);
+      });
+    });
+  </script>
+
+</body>
+</html>

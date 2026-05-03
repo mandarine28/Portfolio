@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Armand Legros — Designer UI · Portfolio</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR — centrée, sticky au scroll
+  ══════════════════════════════════════════════════════ -->
+  <div class="navbar-wrapper">
+    <nav class="navbar" aria-label="Navigation principale">
+      <a href="#"        class="nav-item nav-item--active" aria-current="page">Accueil</a>
+      <a href="projets.html" class="nav-item">Projets</a>
+      <a href="#cv"      class="nav-item">CV</a>
+      <a href="#contact" class="nav-item">Contact</a>
+    </nav>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 1 — HERO
+  ══════════════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Présentation d'Armand Legros">
+
+    <div class="illustration" data-position="top-left"     aria-hidden="true"></div>
+    <div class="illustration" data-position="top-right"    aria-hidden="true"></div>
+    <div class="illustration" data-position="bottom-left"  aria-hidden="true"></div>
+    <div class="illustration" data-position="bottom-right" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+
+      <h1 class="hero__h1">
+        <span class="hero__h1-visual" aria-hidden="true">Ton prochain designer
+sait déjà livrer.</span>
+        <span class="sr-only">Ton prochain designer sait déjà livrer.</span>
+      </h1>
+
+      <div class="hero__copy">
+        <p>Formé sur de vrais projets clients. Mes interfaces sont conçues pour plaire à tes utilisateurs et aux moteurs de recherche&nbsp;/ IA.</p>
+        <p>Disponible dès septembre pour rejoindre ton équipe.</p>
+      </div>
+
+      <div class="hero__ctas" role="group" aria-label="Actions principales">
+        <a href="projets.html" class="btn btn--primary">Voir les projets</a>
+        <a href="#cv"      class="btn btn--secondary">Télécharger le CV</a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 2 — CE QUE TU GAGNES
+       3 cartes bleues inclinées : gauche +5°, centre 0°, droite -5°
+       Pin rose 32px centré sur le bord haut — outline 5px blanc
+  ══════════════════════════════════════════════════════ -->
+  <section class="gains" id="gains" aria-labelledby="gains-heading">
+    <div class="gains__inner">
+
+      <!-- En-tête -->
+      <header class="gains__header">
+        <h2 class="gains__h2" id="gains-heading">
+          <span class="gains__h2-visual" aria-hidden="true">Ce que tu gagnes.</span>
+          <span class="sr-only">Ce que tu gagnes.</span>
+        </h2>
+        <p class="gains__lead">Un designer qui comprend ton business, tes users, et tes délais.</p>
+      </header>
+
+      <!-- Flow des 3 cartes -->
+      <div class="gains__flow" role="list">
+
+        <!-- Carte 1 — inclinaison +5° -->
+        <article class="gain-card" data-pos="left" role="listitem" aria-label="Avantage 1 sur 3">
+          <div class="gain-card__pin" aria-hidden="true"></div>
+          <span class="gain-card__num" aria-hidden="true">01</span>
+          <h3 class="gain-card__title">Des livrables propres</h3>
+          <p class="gain-card__body">Maquettes annotées, design tokens, specs dev. Tes devs intègrent sans question.</p>
+        </article>
+
+        <!-- Connecteur arc 1→2 -->
+        <div class="gains__connector" aria-hidden="true">
+          <div class="connector__dot"></div>
+          <svg class="connector__arc" viewBox="0 0 80 48" focusable="false">
+            <path class="arc-bg"   d="M 0 8 C 24 44 56 44 80 8"/>
+            <path class="arc-line" d="M 0 8 C 24 44 56 44 80 8"/>
+          </svg>
+        </div>
+
+        <!-- Carte 2 — droite, 0° -->
+        <article class="gain-card" data-pos="center" role="listitem" aria-label="Avantage 2 sur 3">
+          <div class="gain-card__pin" aria-hidden="true"></div>
+          <span class="gain-card__num" aria-hidden="true">02</span>
+          <h3 class="gain-card__title">Zéro friction pour tes users</h3>
+          <p class="gain-card__body">Des parcours pensés pour réduire l'effort. Chaque écran guide naturellement vers l'action.</p>
+        </article>
+
+        <!-- Connecteur arc 2→3 -->
+        <div class="gains__connector" aria-hidden="true">
+          <div class="connector__dot"></div>
+          <svg class="connector__arc" viewBox="0 0 80 48" focusable="false">
+            <path class="arc-bg"   d="M 0 8 C 24 44 56 44 80 8"/>
+            <path class="arc-line" d="M 0 8 C 24 44 56 44 80 8"/>
+          </svg>
+        </div>
+
+        <!-- Carte 3 — inclinaison -5° -->
+        <article class="gain-card" data-pos="right" role="listitem" aria-label="Avantage 3 sur 3">
+          <div class="gain-card__pin" aria-hidden="true"></div>
+          <span class="gain-card__num" aria-hidden="true">03</span>
+          <h3 class="gain-card__title">Un design qui se classe</h3>
+          <p class="gain-card__body">Structuré pour les moteurs de recherche et les IA. Ton produit est trouvé, compris, préféré.</p>
+        </article>
+
+      </div>
+
+      <!-- CTAs -->
+      <div class="gains__ctas" role="group" aria-label="Actions">
+        <a href="projets.html" class="btn btn--primary">Voir les projets</a>
+        <a href="#cv"      class="btn btn--secondary">Télécharger le CV</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 3 — SÉLECTION DE PROJETS
+       Carousel horizontal scroll — cartes projets
+  ══════════════════════════════════════════════════════ -->
+  <section class="projets" id="projets" aria-labelledby="projets-heading">
+    <div class="projets__inner">
+
+      <header class="projets__header">
+        <h2 class="projets__h2" id="projets-heading">
+          <span class="projets__h2-visual" aria-hidden="true">Sélection de projets.</span>
+          <span class="sr-only">Sélection de projets.</span>
+        </h2>
+        <p class="projets__lead">Des interfaces livrées, utilisées, approuvées par de vrais clients.</p>
+      </header>
+
+      <div class="projets__track" role="list" aria-label="Projets sélectionnés">
+
+        <article class="projet-card" role="listitem">
+          <div class="projet-card__media" aria-hidden="true">
+            <div class="projet-card__screen projet-card__screen--back"></div>
+            <div class="projet-card__screen projet-card__screen--front"></div>
+          </div>
+          <div class="projet-card__tags">
+            <span class="projet-tag">Maquette</span>
+            <span class="projet-tag">UX</span>
+          </div>
+          <h3 class="projet-card__title">Structurer et développer l'activité au quotidien</h3>
+          <p class="projet-card__body">Gestion globale de l'entreprise&nbsp;: prospection, organisation des outils CRM, planification des actions et accompagnement dans le développement commercial.</p>
+          <footer class="projet-card__footer">
+            <div class="projet-card__logo" aria-label="Logo client"></div>
+          </footer>
+        </article>
+
+        <article class="projet-card" role="listitem">
+          <div class="projet-card__media" aria-hidden="true">
+            <div class="projet-card__screen projet-card__screen--back"></div>
+            <div class="projet-card__screen projet-card__screen--front"></div>
+          </div>
+          <div class="projet-card__tags">
+            <span class="projet-tag">UI Design</span>
+            <span class="projet-tag">Web</span>
+          </div>
+          <h3 class="projet-card__title">Refonte d'une plateforme SaaS de 0 à design system</h3>
+          <p class="projet-card__body">Audit UX complet, refonte des parcours clés et création d'un système de design cohérent pour une équipe de 6 développeurs.</p>
+          <footer class="projet-card__footer">
+            <div class="projet-card__logo" aria-label="Logo client"></div>
+          </footer>
+        </article>
+
+        <article class="projet-card" role="listitem">
+          <div class="projet-card__media" aria-hidden="true">
+            <div class="projet-card__screen projet-card__screen--back"></div>
+            <div class="projet-card__screen projet-card__screen--front"></div>
+          </div>
+          <div class="projet-card__tags">
+            <span class="projet-tag">Maquette</span>
+            <span class="projet-tag">SEO</span>
+          </div>
+          <h3 class="projet-card__title">Landing page optimisée conversion & référencement IA</h3>
+          <p class="projet-card__body">Architecture de l'information pensée pour les moteurs de recherche et les assistants IA. Taux de conversion mesuré dès le lancement.</p>
+          <footer class="projet-card__footer">
+            <div class="projet-card__logo" aria-label="Logo client"></div>
+          </footer>
+        </article>
+
+        <article class="projet-card" role="listitem">
+          <div class="projet-card__media" aria-hidden="true">
+            <div class="projet-card__screen projet-card__screen--back"></div>
+            <div class="projet-card__screen projet-card__screen--front"></div>
+          </div>
+          <div class="projet-card__tags">
+            <span class="projet-tag">UI Design</span>
+            <span class="projet-tag">Mobile</span>
+          </div>
+          <h3 class="projet-card__title">Application mobile terrain pour équipes de 50+ techniciens</h3>
+          <p class="projet-card__body">Interface native iOS & Android pensée pour des conditions réelles&nbsp;: lumière vive, gants, écrans tactiles résistants.</p>
+          <footer class="projet-card__footer">
+            <div class="projet-card__logo" aria-label="Logo client"></div>
+          </footer>
+        </article>
+
+      </div>
+
+      <div class="projets__ctas" role="group" aria-label="Actions projets">
+        <a href="projets.html" class="btn btn--primary">Voir les projets</a>
+        <a href="#cv"      class="btn btn--secondary">Télécharger le CV</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 4 — JEU À GRATTER / COMPÉTENCES
+       5 + 6 + 5 = 16 cases — honeycomb naturel par centrage
+  ══════════════════════════════════════════════════════ -->
+  <section class="gratter" id="competences" aria-labelledby="gratter-heading">
+    <div class="gratter__inner">
+
+      <div class="gratter__header">
+        <h2 class="gratter__h2" id="gratter-heading">
+          <span class="gratter__h2-visual" aria-hidden="true">Le seul ticket 100%<br>gagnant pour vos projets.</span>
+          <span class="sr-only">Le seul ticket 100% gagnant pour vos projets.</span>
+        </h2>
+        <p class="gratter__pill">À vos pièces&nbsp;! Gratter les cases ci-dessous&nbsp;!</p>
+      </div>
+
+      <div class="gratter__grid" role="list" aria-label="Cases à gratter — compétences à révéler">
+
+        <!-- Ligne 1 — 5 cases -->
+        <div class="gratter__row" role="none">
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : UI Design">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">UI Design</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : UX Research">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">UX Research</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Figma">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Figma</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Design System">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Design System</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Prototypage">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Prototypage</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <!-- Ligne 2 — 6 cases (décalage honeycomb naturel par largeur) -->
+        <div class="gratter__row" role="none">
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Wireframing">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Wireframing</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : User Testing">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">User Testing</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Mobile UI">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Mobile UI</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Web Design">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Web Design</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : SEO / GEO">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">SEO / GEO</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Branding">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Branding</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <!-- Ligne 3 — 5 cases -->
+        <div class="gratter__row" role="none">
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Typographie">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Typographie</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Motion Design">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Motion Design</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : Accessibilité">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">Accessibilité</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : HTML / CSS">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">HTML / CSS</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="scratch-card" role="listitem" tabindex="0" aria-label="Gratter : No-code">
+            <div class="scratch-card__back" aria-hidden="true"><img src="Asset/Actif.svg" alt="" loading="lazy"><span class="scratch-card__label">No-code</span></div>
+            <canvas class="scratch-card__canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="gratter__footer">
+        <p class="gratter__claim">Si l'une de ces compétences matche avec vos besoins&nbsp;:<br><strong>Jackpot&nbsp;! Vous avez trouvé votre futur designer.</strong></p>
+        <p class="gratter__legal">Jeu gratuit sans obligation d'achat (mais avec forte probabilité d'embauche). Le designer décline toute responsabilité en cas de hausse soudaine de la qualité de vos interfaces.</p>
+      </footer>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 5 — MON DESIGN A UN JOB
+       Roue interactive 7 segments + modales
+  ══════════════════════════════════════════════════════ -->
+  <section class="roue" id="design-job" aria-labelledby="roue-heading">
+    <div class="roue__inner">
+
+      <header class="roue__header">
+        <h2 class="roue__h2" id="roue-heading">
+          <span class="roue__h2-visual" aria-hidden="true">Mon design a un job&nbsp;:<br>faire décoller vos chiffres.</span>
+          <span class="sr-only">Mon design a un job : faire décoller vos chiffres.</span>
+        </h2>
+        <p class="roue__lead">Tourne la roue pour découvrir comment le design fait grimper tes métriques.</p>
+      </header>
+
+      <div class="roue__stage">
+        <div class="roue__wheel-wrap">
+          <div class="roue__pointer" aria-hidden="true">
+            <svg viewBox="0 0 28 18" focusable="false" aria-hidden="true">
+              <polygon points="14,18 0,0 28,0" fill="#E481D4"/>
+            </svg>
+          </div>
+          <svg class="roue__wheel" id="roueWheel" viewBox="0 0 400 400" focusable="false" aria-hidden="true"></svg>
+          <button class="roue__spin-btn" id="roueSpin" type="button" aria-label="Tourner la roue">
+            <span aria-hidden="true">Lancer</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="roue__bypass" id="roueBypass" type="button">
+        Je suis pressé, voir toutes les solutions
+      </button>
+
+    </div>
+  </section>
+
+  <!-- MODALES — Roue de la Fortune -->
+  <div class="roue-modal" id="roueModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="roueModalTitle">
+    <div class="roue-modal__backdrop" id="roueModalBackdrop"></div>
+    <div class="roue-modal__panel">
+      <button class="roue-modal__close" id="roueModalClose" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false" aria-hidden="true">
+          <line x1="4" y1="4"  x2="20" y2="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="20" y1="4" x2="4"  y2="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="roue-modal__body" id="roueModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 6 — PARCOURS (Plateau de jeu)
+  ══════════════════════════════════════════════════════ -->
+  <section class="parcours" id="parcours" aria-labelledby="parcours-heading">
+    <div class="parcours__inner">
+
+      <header class="parcours__header">
+        <h2 class="parcours__h2" id="parcours-heading">
+          <span class="parcours__h2-visual" aria-hidden="true">Le parcours d'un designer<br>qui sait où il va.</span>
+          <span class="sr-only">Le parcours d'un designer qui sait où il va.</span>
+        </h2>
+        <p class="parcours__lead">Clique sur une étape pour découvrir le détail.</p>
+      </header>
+
+      <div class="parcours__board-wrap">
+        <div class="parcours__board" id="parcoursBoard">
+
+          <!-- SVG chemin S-shape (desktop) -->
+          <svg class="parcours__svg" viewBox="0 0 900 600" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+            <path d="M 90 75 L 810 75 L 810 300 L 90 300 L 90 525" class="parcours__path-bg"/>
+            <path d="M 90 75 L 810 75 L 810 300 L 90 300 L 90 525" class="parcours__path-line"/>
+          </svg>
+
+          <!-- Pion — positionné sur l'étape 5 -->
+          <div class="parcours__pion" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44" focusable="false">
+              <circle cx="22" cy="22" r="20" fill="#E481D4" stroke="#FAF7FD" stroke-width="4"/>
+              <polygon points="22,10 25.1,18.2 34,18.2 27,23.1 29.5,32 22,27 14.5,32 17,23.1 10,18.2 18.9,18.2" fill="#ffffff"/>
+            </svg>
+          </div>
+
+          <!-- Étape 1 -->
+          <button class="parcours__step" data-step="0" type="button" aria-label="Étape 1 : Les Fondations">
+            <span class="parcours__step-bubble"><span class="parcours__step-num">01</span></span>
+            <span class="parcours__step-name">Les Fondations</span>
+          </button>
+
+          <!-- Étape 2 -->
+          <button class="parcours__step" data-step="1" type="button" aria-label="Étape 2 : L'Immersion">
+            <span class="parcours__step-bubble"><span class="parcours__step-num">02</span></span>
+            <span class="parcours__step-name">L'Immersion</span>
+          </button>
+
+          <!-- Étape 3 -->
+          <button class="parcours__step" data-step="2" type="button" aria-label="Étape 3 : Level Up">
+            <span class="parcours__step-bubble"><span class="parcours__step-num">03</span></span>
+            <span class="parcours__step-name">Level Up</span>
+          </button>
+
+          <!-- Étape 4 -->
+          <button class="parcours__step" data-step="3" type="button" aria-label="Étape 4 : L'Expansion">
+            <span class="parcours__step-bubble"><span class="parcours__step-num">04</span></span>
+            <span class="parcours__step-name">L'Expansion</span>
+          </button>
+
+          <!-- Étape 5 — position actuelle -->
+          <button class="parcours__step parcours__step--current" data-step="4" type="button" aria-label="Étape 5 : Aujourd'hui">
+            <span class="parcours__step-bubble"><span class="parcours__step-num">05</span></span>
+            <span class="parcours__step-name">Aujourd'hui</span>
+          </button>
+
+        </div>
+      </div>
+
+      <button class="parcours__bypass" id="parcoursCV" type="button">
+        Voir le CV classique
+      </button>
+
+    </div>
+  </section>
+
+  <!-- MODALE PARCOURS -->
+  <div class="roue-modal" id="parcoursModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="parcoursModalTitle">
+    <div class="roue-modal__backdrop" id="parcoursModalBackdrop"></div>
+    <div class="roue-modal__panel">
+      <button class="roue-modal__close" id="parcoursModalClose" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false" aria-hidden="true">
+          <line x1="4" y1="4"  x2="20" y2="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="20" y1="4" x2="4"  y2="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="roue-modal__body" id="parcoursModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 7 — CONTACT
+  ══════════════════════════════════════════════════════ -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="contact__inner">
+
+      <!-- Colonne gauche -->
+      <div class="contact__left">
+
+        <h2 class="contact__h2" id="contact-heading">
+          <span class="contact__h2-visual" aria-hidden="true">On reste en contact&nbsp;?</span>
+          <span class="sr-only">On reste en contact ?</span>
+        </h2>
+
+        <div class="contact__info" aria-label="Informations de contact">
+          <p class="contact__info-label">Informations de contact</p>
+          <ul class="contact__info-list">
+            <li class="contact__info-item">
+              <svg class="contact__check" viewBox="0 0 20 20" focusable="false" aria-hidden="true">
+                <circle cx="10" cy="10" r="10" fill="#E481D4"/>
+                <polyline points="5,10 8.5,13.5 15,6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <a href="mailto:armand.legros28@gmail.com" class="contact__link">armand.legros28@gmail.com</a>
+            </li>
+            <li class="contact__info-item">
+              <svg class="contact__check" viewBox="0 0 20 20" focusable="false" aria-hidden="true">
+                <circle cx="10" cy="10" r="10" fill="#E481D4"/>
+                <polyline points="5,10 8.5,13.5 15,6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <a href="tel:+33XXXXXXXXX" class="contact__link">[Ton numéro]</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Photo -->
+        <div class="contact__photo-wrap">
+          <img src="Asset/IMG_5422.jpg" alt="Armand Legros, designer UI" class="contact__photo" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Colonne droite — Formulaire -->
+      <div class="contact__form-wrap">
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="contact__row">
+            <div class="contact__field">
+              <label for="c-nom" class="contact__label">Nom</label>
+              <input id="c-nom" name="nom" type="text" class="contact__input" placeholder="Nom" autocomplete="family-name">
+            </div>
+            <div class="contact__field">
+              <label for="c-prenom" class="contact__label">Prénom</label>
+              <input id="c-prenom" name="prenom" type="text" class="contact__input" placeholder="Prénom" autocomplete="given-name">
+            </div>
+          </div>
+
+          <div class="contact__field">
+            <label for="c-email" class="contact__label">Email</label>
+            <input id="c-email" name="email" type="email" class="contact__input" placeholder="ton@email.com" autocomplete="email" required>
+          </div>
+
+          <div class="contact__field">
+            <label for="c-tel" class="contact__label">Téléphone</label>
+            <input id="c-tel" name="tel" type="tel" class="contact__input" placeholder="07 XX XX XX XX" autocomplete="tel">
+          </div>
+
+          <div class="contact__field">
+            <label for="c-message" class="contact__label">Besoin</label>
+            <textarea id="c-message" name="message" class="contact__textarea" placeholder="Décris ton projet en quelques lignes…" rows="5"></textarea>
+          </div>
+
+          <button type="submit" class="contact__submit">Envoyer</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    /* ══════════════════════════════════════════════════════
+       SCRAMBLE TEXT — H1 hero au chargement
+    ══════════════════════════════════════════════════════ */
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var el       = document.querySelector('.hero__h1-visual');
+      var FINAL    = 'Ton prochain designer\nsait déjà livrer.';
+      var CHARS    = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      var DURATION = 800;
+      var FPS      = 30;
+      var TOTAL    = Math.round((DURATION / 1000) * FPS);
+      var frame    = 0;
+
+      var tick = setInterval(function () {
+        frame++;
+        var revealTo = Math.floor((frame / TOTAL) * FINAL.length);
+        el.textContent = FINAL.split('').map(function (ch, i) {
+          if (ch === ' ' || ch === '\n') return ch;
+          if (i < revealTo) return ch;
+          return CHARS[Math.floor(Math.random() * CHARS.length)];
+        }).join('');
+        if (frame >= TOTAL) {
+          clearInterval(tick);
+          el.textContent = FINAL;
+        }
+      }, Math.round(1000 / FPS));
+    }());
+
+
+    /* ══════════════════════════════════════════════════════
+       ENTRANCE ANIMATION — cartes section 2
+       IntersectionObserver — délai échelonné 0 / 120 / 240ms
+       prefers-reduced-motion : classes ajoutées immédiatement
+    ══════════════════════════════════════════════════════ */
+    (function () {
+      'use strict';
+
+      var cards = document.querySelectorAll('.gain-card');
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cards.forEach(function (c) { c.classList.add('gain-card--in'); });
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var idx = Array.prototype.indexOf.call(cards, entry.target);
+          entry.target.style.transitionDelay = (idx * 120) + 'ms';
+          entry.target.classList.add('gain-card--in');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+
+      cards.forEach(function (card) { io.observe(card); });
+    }());
+
+
+    /* ══════════════════════════════════════════════════════
+       JEU À GRATTER — Section 4
+       Canvas destination-out par case · curseur pièce
+       Révélation auto à 65 % de surface grattée
+       Clavier : Entrée / Espace → révèle immédiatement
+    ══════════════════════════════════════════════════════ */
+    (function () {
+      'use strict';
+
+      var BRUSH    = 32;   /* rayon du pinceau effaceur en px    */
+      var THRESH   = 0.65; /* seuil de révélation (65 %)         */
+      var CHECK_N  = 6;    /* vérifier tous les N coups de pinceau */
+
+      document.querySelectorAll('.scratch-card').forEach(function (card) {
+        var canvas = card.querySelector('.scratch-card__canvas');
+        if (!canvas) return;
+        var ctx        = canvas.getContext('2d');
+        var w          = 0;
+        var h          = 0;
+        var scratching = false;
+        var strokes    = 0;
+        var ready      = false;
+
+        /* ── Initialisation du canvas ── */
+        function init() {
+          w = card.offsetWidth  || 145;
+          h = card.offsetHeight || 163;
+          canvas.width  = w;
+          canvas.height = h;
+          var img = new Image();
+          img.onload = function () {
+            ctx.drawImage(img, 0, 0, w, h);
+            ready = true;
+          };
+          img.onerror = function () {
+            /* Fallback si le SVG ne charge pas : fond rose plein */
+            ctx.fillStyle = '#E481D4';
+            ctx.fillRect(0, 0, w, h);
+            ready = true;
+          };
+          img.src = 'Asset/Inactif.svg';
+        }
+
+        /* ── Effacement d'un cercle ── */
+        function erase(x, y) {
+          if (!ready) return;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, BRUSH, 0, Math.PI * 2);
+          ctx.fill();
+          strokes++;
+          if (strokes % CHECK_N === 0) checkReveal();
+        }
+
+        /* ── Vérification du seuil ── */
+        function checkReveal() {
+          if (card.classList.contains('scratch-card--revealed')) return;
+          try {
+            var data        = ctx.getImageData(0, 0, w, h).data;
+            var transparent = 0;
+            for (var i = 3; i < data.length; i += 4) {
+              if (data[i] < 128) transparent++;
+            }
+            if (transparent / (w * h) >= THRESH) reveal();
+          } catch (e) {
+            /* Canvas tainted (protocole file://) : révèle après 28 coups */
+            if (strokes > 28) reveal();
+          }
+        }
+
+        function reveal() {
+          card.classList.add('scratch-card--revealed');
+        }
+
+        /* ── Coordonnées relatives au canvas ── */
+        function pos(e) {
+          var r  = canvas.getBoundingClientRect();
+          var t  = e.touches ? e.touches[0] : e;
+          return { x: t.clientX - r.left, y: t.clientY - r.top };
+        }
+
+        /* ── Souris ── */
+        canvas.addEventListener('mousedown', function (e) {
+          scratching = true;
+          var p = pos(e); erase(p.x, p.y);
+        });
+        canvas.addEventListener('mousemove', function (e) {
+          if (!scratching) return;
+          var p = pos(e); erase(p.x, p.y);
+        });
+        canvas.addEventListener('mouseup',    function () { scratching = false; checkReveal(); });
+        canvas.addEventListener('mouseleave', function () { scratching = false; });
+
+        /* ── Tactile ── */
+        canvas.addEventListener('touchstart', function (e) {
+          e.preventDefault();
+          scratching = true;
+          var p = pos(e); erase(p.x, p.y);
+        }, { passive: false });
+        canvas.addEventListener('touchmove', function (e) {
+          e.preventDefault();
+          if (!scratching) return;
+          var p = pos(e); erase(p.x, p.y);
+        }, { passive: false });
+        canvas.addEventListener('touchend', function () { scratching = false; checkReveal(); });
+
+        /* ── Clavier (accessibilité) ── */
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            reveal();
+          }
+        });
+
+        /* ── prefers-reduced-motion : révèle direct ── */
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          reveal();
+        } else {
+          init();
+        }
+      });
+    }());
+
+
+    /* ══════════════════════════════════════════════════════
+       ROUE DE LA FORTUNE — Section 5
+       SVG wheel · spin animation · modales
+    ══════════════════════════════════════════════════════ */
+    (function () {
+      'use strict';
+
+      var CARDS = [
+        { label: 'Ventes',      title: 'Marre des visiteurs fantômes ?',           body: 'Je transforme vos Landing Pages en machines à convertir.' },
+        { label: 'Crédibilité', title: 'Votre image fait-elle amateur ?',           body: 'Je crée une identité qui impose le respect.' },
+        { label: 'Rétention',   title: 'Vos clients sont perdus ?',                body: 'Je simplifie vos interfaces pour qu\'ils adorent rester.' },
+        { label: 'Visibilité',  title: 'Invisible sur Google ?',                   body: 'Je conçois des structures optimisées pour le SEO.' },
+        { label: 'Inclusivité', title: 'Vous excluez 20 % de votre audience ?', body: 'Je rends vos outils accessibles à tous (normes WCAG).' },
+        { label: 'Avance Tech', title: 'Restez en tête.',                          body: 'J\'intègre l\'IA pour booster l\'expérience utilisateur.' },
+        { label: 'Performance', title: 'Projet qui traîne ?',                      body: 'Je livre vite, propre et prêt à l\'emploi.' }
+      ];
+
+      var N       = CARDS.length;
+      var SEG     = 360 / N;
+      var CX      = 200, CY = 200, R = 182, R_TEXT = 126;
+      /* 7 segments : alternance rose/bleu, dernier = bleu foncé pour éviter 2 roses adjacents */
+      var PALETTE = ['#E481D4', '#6812F3', '#E481D4', '#6812F3', '#E481D4', '#6812F3', '#6812F3'];
+      var currentRot = 0;
+      var spinning   = false;
+      var reduced    = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var wheelEl    = document.getElementById('roueWheel');
+      var spinBtn    = document.getElementById('roueSpin');
+      var bypassBtn  = document.getElementById('roueBypass');
+      var modal      = document.getElementById('roueModal');
+      var modalBody  = document.getElementById('roueModalBody');
+      var modalClose = document.getElementById('roueModalClose');
+      var backdrop   = document.getElementById('roueModalBackdrop');
+
+      function toRad(deg) { return (deg - 90) * Math.PI / 180; }
+
+      function svgEl(tag, attrs) {
+        var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+        return el;
+      }
+
+      /* ── Construction SVG ── */
+      function buildWheel() {
+        var g = svgEl('g', { id: 'wheelGroup' });
+
+        CARDS.forEach(function (card, i) {
+          var a1  = i * SEG;
+          var a2  = (i + 1) * SEG;
+          var mid = (i + 0.5) * SEG;
+
+          var x1  = CX + R * Math.cos(toRad(a1));
+          var y1  = CY + R * Math.sin(toRad(a1));
+          var x2  = CX + R * Math.cos(toRad(a2));
+          var y2  = CY + R * Math.sin(toRad(a2));
+
+          g.appendChild(svgEl('path', {
+            d: 'M ' + CX + ' ' + CY + ' L ' + x1.toFixed(2) + ' ' + y1.toFixed(2) +
+               ' A ' + R + ' ' + R + ' 0 0 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) + ' Z',
+            fill: PALETTE[i]
+          }));
+
+          g.appendChild(svgEl('line', {
+            x1: CX, y1: CY,
+            x2: x1.toFixed(2), y2: y1.toFixed(2),
+            stroke: '#FAF7FD', 'stroke-width': '3'
+          }));
+
+          var tx = CX + R_TEXT * Math.cos(toRad(mid));
+          var ty = CY + R_TEXT * Math.sin(toRad(mid));
+          var t  = svgEl('text', {
+            x: tx.toFixed(2), y: ty.toFixed(2),
+            'text-anchor': 'middle', 'dominant-baseline': 'middle',
+            fill: '#ffffff',
+            'font-family': 'Albert Sans, sans-serif',
+            'font-size': '13', 'font-weight': '600',
+            transform: 'rotate(' + mid.toFixed(1) + ',' + tx.toFixed(2) + ',' + ty.toFixed(2) + ')'
+          });
+          t.textContent = card.label;
+          g.appendChild(t);
+        });
+
+        g.appendChild(svgEl('circle', {
+          cx: CX, cy: CY, r: '52',
+          fill: '#EEF5FE', stroke: '#FAF7FD', 'stroke-width': '6'
+        }));
+
+        wheelEl.appendChild(g);
+      }
+
+      /* ── Spin ── */
+      function spin() {
+        if (spinning) return;
+        var i = Math.floor(Math.random() * N);
+
+        if (reduced) { openCard(i); return; }
+
+        spinning = true;
+        spinBtn.setAttribute('disabled', '');
+
+        var prevMod = ((currentRot % 360) + 360) % 360;
+        var target  = (i + 0.5) * SEG;
+        var delta   = ((target - prevMod) + 360) % 360;
+        if (delta < 5) delta += 360;
+        currentRot += (5 + Math.floor(Math.random() * 4)) * 360 + delta;
+
+        var g = document.getElementById('wheelGroup');
+        g.style.transition      = 'transform 2.2s cubic-bezier(0.17,0.67,0.12,0.99)';
+        g.style.transformOrigin = CX + 'px ' + CY + 'px';
+        g.style.transform       = 'rotate(' + currentRot + 'deg)';
+
+        setTimeout(function () {
+          spinning = false;
+          spinBtn.removeAttribute('disabled');
+          openCard(i);
+        }, 2350);
+      }
+
+      /* ── Card HTML ── */
+      function cardHTML(card) {
+        return '<article class="roue-card">' +
+          '<div class="roue-card__illus" aria-hidden="true"></div>' +
+          '<div class="roue-card__content">' +
+          '<span class="roue-card__tag">' + card.label + '</span>' +
+          '<h3 class="roue-card__title">' + card.title + '</h3>' +
+          '<p class="roue-card__body">' + card.body + '</p>' +
+          '</div></article>';
+      }
+
+      /* ── Modales ── */
+      function openModal(html, all) {
+        modalBody.innerHTML = html;
+        modal.removeAttribute('aria-hidden');
+        modal.classList.add('roue-modal--open');
+        if (all) modal.classList.add('roue-modal--all');
+        document.body.classList.add('js-modal-open');
+        setTimeout(function () { modalClose.focus(); }, 80);
+      }
+
+      function openCard(i) { openModal(cardHTML(CARDS[i]), false); }
+
+      function openAll() {
+        var html = '<div class="roue-modal__grid">' +
+          CARDS.map(function (c) { return cardHTML(c); }).join('') + '</div>';
+        openModal(html, true);
+      }
+
+      function closeModal() {
+        modal.setAttribute('aria-hidden', 'true');
+        modal.classList.remove('roue-modal--open', 'roue-modal--all');
+        document.body.classList.remove('js-modal-open');
+        spinBtn.focus();
+      }
+
+      /* ── Focus trap ── */
+      modal.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var els = Array.prototype.slice.call(
+          modal.querySelectorAll('button,[href],input,[tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) { return !el.disabled; });
+        if (!els.length) return;
+        var first = els[0], last = els[els.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      spinBtn.addEventListener('click', spin);
+      bypassBtn.addEventListener('click', openAll);
+      modalClose.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', closeModal);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('roue-modal--open')) closeModal();
+      });
+
+      buildWheel();
+    }());
+
+
+    /* ══════════════════════════════════════════════════════
+       PARCOURS — Section 6
+       Plateau de jeu S-shape · modales · CV classique
+    ══════════════════════════════════════════════════════ */
+    (function () {
+      'use strict';
+
+      var STEPS = [
+        { label: 'Les Fondations', meta: '[Ton diplôme/formation]',     body: 'Apprentissage des bases et obsession pour le pixel perfect.' },
+        { label: 'L\'Immersion',   meta: '[Premier job/Stage]',          body: 'Confrontation au terrain et premiers projets réels.' },
+        { label: 'Level Up',       meta: '[Expérience marquante]',       body: 'Montée en compétence sur la stratégie UX et l\'autonomie.' },
+        { label: 'L\'Expansion',   meta: '[Freelance ou Poste actuel]',  body: 'Gestion de projets de A à Z et focus sur les résultats business.' },
+        { label: 'Aujourd\'hui',   meta: null,                           body: 'Prêt à faire décoller vos chiffres. Disponible pour de nouveaux défis.' }
+      ];
+
+      var stepBtns   = document.querySelectorAll('.parcours__step');
+      var cvBtn      = document.getElementById('parcoursCV');
+      var modal      = document.getElementById('parcoursModal');
+      var modalBody  = document.getElementById('parcoursModalBody');
+      var modalClose = document.getElementById('parcoursModalClose');
+      var backdrop   = document.getElementById('parcoursModalBackdrop');
+      var lastFocus  = null;
+      var reduced    = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ── Card HTML (étape individuelle) ── */
+      function stepCardHTML(step) {
+        return '<article class="roue-card">' +
+          '<div class="roue-card__illus" aria-hidden="true"></div>' +
+          '<div class="roue-card__content">' +
+          (step.meta ? '<span class="roue-card__tag">' + step.meta + '</span>' : '') +
+          '<h3 class="roue-card__title" id="parcoursModalTitle">' + step.label + '</h3>' +
+          '<p class="roue-card__body">' + step.body + '</p>' +
+          '</div></article>';
+      }
+
+      /* ── CV classique HTML ── */
+      function cvHTML() {
+        return '<div class="parcours-cv">' +
+          '<h3 class="parcours-cv__title" id="parcoursModalTitle">CV — Parcours</h3>' +
+          '<ol class="parcours-cv__list">' +
+          STEPS.map(function (s, i) {
+            return '<li class="parcours-cv__item">' +
+              '<span class="parcours-cv__num">0' + (i + 1) + '</span>' +
+              '<div class="parcours-cv__detail">' +
+              '<strong class="parcours-cv__label">' + s.label + '</strong>' +
+              (s.meta ? '<span class="parcours-cv__meta">' + s.meta + '</span>' : '') +
+              '<p class="parcours-cv__body">' + s.body + '</p>' +
+              '</div></li>';
+          }).join('') +
+          '</ol></div>';
+      }
+
+      /* ── Modal ── */
+      function openModal(html) {
+        lastFocus = document.activeElement;
+        modalBody.innerHTML = html;
+        modal.removeAttribute('aria-hidden');
+        modal.classList.add('roue-modal--open');
+        document.body.classList.add('js-modal-open');
+        setTimeout(function () { modalClose.focus(); }, 80);
+      }
+
+      function closeModal() {
+        modal.setAttribute('aria-hidden', 'true');
+        modal.classList.remove('roue-modal--open');
+        document.body.classList.remove('js-modal-open');
+        if (lastFocus) lastFocus.focus();
+      }
+
+      /* ── Focus trap ── */
+      modal.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var els = Array.prototype.slice.call(
+          modal.querySelectorAll('button,[href],input,[tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) { return !el.disabled; });
+        if (!els.length) return;
+        var first = els[0], last = els[els.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      /* ── Events ── */
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(stepCardHTML(STEPS[parseInt(btn.getAttribute('data-step'), 10)]));
+        });
+      });
+      cvBtn.addEventListener('click', function () { openModal(cvHTML()); });
+      modalClose.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', closeModal);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('roue-modal--open')) closeModal();
+      });
+
+      /* ── Entrance animation (IntersectionObserver) ── */
+      if (reduced) {
+        stepBtns.forEach(function (b) { b.classList.add('parcours__step--in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var idx = parseInt(entry.target.getAttribute('data-step'), 10);
+            setTimeout(function () {
+              entry.target.classList.add('parcours__step--in');
+            }, idx * 160);
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.15 });
+        stepBtns.forEach(function (b) { io.observe(b); });
+      }
+    }());
+
+
+    /* ══════════════════════════════════════════════════════
+       FORMULAIRE CONTACT — Section 7
+       Feedback visuel au submit (pas de backend)
+    ══════════════════════════════════════════════════════ */
+    (function () {
+      'use strict';
+      var form   = document.getElementById('contactForm');
+      var submit = form ? form.querySelector('.contact__submit') : null;
+      if (!form || !submit) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = form.querySelector('#c-email');
+        if (!email.value || !email.validity.valid) {
+          email.focus();
+          return;
+        }
+        submit.textContent  = 'Message envoyé !';
+        submit.disabled     = true;
+        submit.classList.add('contact__submit--sent');
+      });
+    }());
+  </script>
+
+</body>
+</html>
